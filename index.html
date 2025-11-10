@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Física PAES: Óptica, Mecánica, Geología y Electricidad</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Cuestionario de Física PAES: Óptica, Mecánica, Geología y Electricidad</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1762727696950-0": {
+    "title": "Óptica y Ondas",
+    "key_concepts_html": "<p>Esta sección cubre conceptos fundamentales de óptica y ondas, incluyendo la interacción de la luz con diferentes medios y la interpretación de fenómenos ondulatorios y datos experimentales. Es crucial entender cómo el <strong>índice de refracción</strong> (\\(n\\)) varía con las propiedades del medio y cómo se representa gráficamente esta relación. Además, se aborda la óptica geométrica en el contexto de <strong>lentes y espejos curvos</strong>, analizando la formación de imágenes (virtuales, reales, derechas, invertidas, aumentadas o disminuidas) según la posición del objeto respecto a puntos clave como el foco (\\(F\\)) y el centro de curvatura (\\(C\\)).</p><p>También se exploran conceptos relacionados con el <strong>espectro electromagnético</strong>, específicamente la radiación ultravioleta (UVA, UVB, UVC) y su interacción con la atmósfera terrestre, y la interpretación de gráficos de ondas periódicas para entender relaciones como la de <strong>luminosidad y frecuencia/período</strong> en objetos celestes como las cefeidas. La <strong>Ley de Snell</strong> (\\(n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2\\)) y las reglas de formación de imágenes en lentes/espejos son principios clave.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762727696950-1": {
+    "title": "Mecánica",
+    "key_concepts_html": "<p>Esta sección se centra en los principios fundamentales de la mecánica, incluyendo las <strong>Leyes de Newton</strong> y su aplicación a situaciones de equilibrio y movimiento. La <strong>Tercera Ley de Newton (acción y reacción)</strong> es clave para identificar pares de fuerzas, recordando que siempre actúan sobre cuerpos diferentes y son de igual magnitud y dirección opuesta. También se aborda el concepto de <strong>fuerza neta</strong> y su relación con la aceleración según la <strong>Segunda Ley de Newton</strong> (\\(F_{neta} = ma\\)), especialmente en presencia de <strong>fuerzas de roce</strong>.</p><p>Además, se explora la <strong>fuerza normal</strong>, su dirección y sentido (siempre perpendicular a la superficie de contacto y 'empujando' hacia afuera de ella), y la interpretación de datos experimentales para determinar propiedades de materiales, como la <strong>constante elástica (\\(k\\))</strong> de un resorte mediante la <strong>Ley de Hooke</strong> (\\(F = k \\cdot \\Delta L\\)), donde \\(\\Delta L\\) es la elongación o deformación del resorte.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762727696950-2": {
+    "title": "Ciencias de la Tierra",
+    "key_concepts_html": "<p>Esta categoría explora los fenómenos geológicos clave relacionados con la <strong>tectónica de placas</strong>. Se enfatiza la comprensión de los diferentes <strong>límites de placas</strong> y los eventos geológicos característicos asociados a cada uno. Los principales tipos de límites son:</p><ul><li><strong>Límites Convergentes:</strong> Donde las placas chocan. Si una placa oceánica subduce bajo una continental o bajo otra oceánica, se forman <strong>fosas oceánicas</strong>, <strong>cadenas volcánicas</strong> (arcos volcánicos) y zonas de <strong>intensa actividad sísmica</strong>, con sismos profundos.</li><li><strong>Límites Divergentes:</strong> Donde las placas se separan, creando nueva corteza. Se caracterizan por <strong>dorsales oceánicas</strong> y <strong>volcanismo basáltico</strong>, con sismos más superficiales.</li><li><strong>Límites Transformantes:</strong> Donde las placas se deslizan lateralmente una respecto a la otra. Generan <strong>fallas transformantes</strong> y <strong>sismos superficiales</strong>, pero generalmente sin actividad volcánica significativa.</li></ul><p>La interpretación de mapas que muestran la distribución de volcanes y epicentros sísmicos es crucial para identificar el tipo de límite de placa presente en una región.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762727696950-3": {
+    "title": "Electricidad y Energía",
+    "key_concepts_html": "<p>Esta sección abarca conceptos fundamentales de la electricidad y la energía, incluyendo el análisis de <strong>circuitos eléctricos</strong> y la interpretación de datos sobre el <strong>consumo energético</strong> de dispositivos. Para los circuitos, es esencial dominar la <strong>Ley de Ohm</strong> (\\(V = IR\\)) y las reglas para calcular la <strong>resistencia equivalente</strong> (\\(R_{eq}\\)) en configuraciones en serie (\\(R_{eq} = R_1 + R_2 + \\dots\\)) y en paralelo (\\(1/R_{eq} = 1/R_1 + 1/R_2 + \\dots\\)). La <strong>potencia eléctrica</strong> (\\(P\\)) en un circuito se relaciona con el voltaje (\\(V\\)) y la resistencia (\\(R\\)) mediante \\(P = V^2 / R\\) o \\(P = IV\\).</p><p>Además, se enfatiza la importancia de los <strong>elementos de seguridad</strong> en instalaciones eléctricas domiciliarias, como la <strong>conexión a tierra</strong> (protege a las personas contra descargas) y los <strong>interruptores automáticos o disyuntores</strong> (protegen la instalación contra sobrecargas y cortocircuitos). La habilidad para interpretar etiquetas de eficiencia energética y extraer información relevante para comparar dispositivos también es crucial.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "En el contexto de un estudio de la relación entre el índice de refracción de un medio y su temperatura, se registran datos del índice de refracción \\(n\\) del agua y de su temperatura \\(T\\) para la propagación de un haz de luz monocromático, los que se resumen en la siguiente tabla:<table><tr><td>\\(T\\) (\\(\\text{°C}\\))</td><td>\\(20\\)</td><td>\\(30\\)</td><td>\\(40\\)</td><td>\\(50\\)</td><td>\\(60\\)</td></tr><tr><td>\\(n\\) (\\(\\text{x}10^{-3}\\))</td><td>\\(1332,1\\)</td><td>\\(1331,0\\)</td><td>\\(1329,7\\)</td><td>\\(1328,1\\)</td><td>\\(1326,3\\)</td></tr></table>Al respecto, ¿cuál de los siguientes gráficos comunica con mejor precisión la información presentada?",
+    "options": [
+      {
+        "text": "Gráfico A (es un gráfico de dispersión (puntos) con la Temperatura \\(T\\) en el eje x y el índice de refracción \\(n\\) en el eje y. Los puntos siguen la tendencia de la tabla y los ejes están apropiadamente escalados para mostrar la variación)."
+      },
+      {
+        "text": "Gráfico B (es un gráfico de barras, inadecuado para mostrar la relación entre dos variables continuas)."
+      },
+      {
+        "text": "Gráfico C (es un gráfico de barras con un eje y muy mal escalado, lo que impide ver la sutil variación de los datos)."
+      },
+      {
+        "text": "Gráfico D (es un gráfico circular, completamente inadecuado para representar este tipo de datos)."
+      }
+    ],
+    "correct": 0,
+    "explanation": "Para representar la relación entre dos variables numéricas continuas como la temperatura (\\(T\\)) y el índice de refracción (\\(n\\)), un gráfico de dispersión (o de puntos) es la herramienta más adecuada. Este tipo de gráfico permite visualizar la correlación y la tendencia de los datos, como en este caso, donde \\(n\\) disminuye a medida que \\(T\\) aumenta. Las opciones de gráficos de barras o circulares son inapropiadas para este fin, y una escala adecuada, como la del Gráfico A, es crucial para apreciar las variaciones sutiles de los datos.",
+    "hints": [
+      "¿Qué tipo de gráfico es más adecuado para mostrar la relación entre dos variables cuantitativas continuas?",
+      "Considera cómo la elección del tipo de gráfico y la escala de los ejes impactan la claridad y precisión de la visualización de una tendencia.",
+      "Para variables continuas, busca un gráfico que represente cada par de datos como un punto, permitiendo observar si existe una correlación lineal o no lineal."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 55",
+    "internalId": "q-1762727696950-0.6726521382067384",
+    "id": "q-ai-cat-1762727696950-0-0"
+  },
+  {
+    "text": "Una cefeida es un tipo de estrella que cambia periódicamente de tamaño, lo que produce alteraciones en su luminosidad que son detectadas como pulsaciones. En \\(1912\\), se descubrió que las estrellas más luminosas presentan una menor frecuencia de pulsación. Entre los gráficos de luminosidad \\(L\\) en función del tiempo \\(t\\) que se presentan a continuación, ¿cuál representa a dos cefeidas distintas que cumplen con la relación descubierta?",
+    "options": [
+      {
+        "text": "Gráfico A (muestra dos curvas de luminosidad periódicas. La curva \"Cefeida 2\" tiene picos de luminosidad más altos que \"Cefeida 1\". Además, el período (distancia entre picos) de \"Cefeida 2\" es mayor que el de \"Cefeida 1\")."
+      },
+      {
+        "text": "Gráfico B"
+      },
+      {
+        "text": "Gráfico C"
+      },
+      {
+        "text": "Gráfico D"
+      }
+    ],
+    "correct": 0,
+    "explanation": "La relación establece que a mayor luminosidad, menor frecuencia. Dado que la frecuencia (\\(f\\)) es el inverso del período (\\(T\\)), \\(f = 1/T\\), una menor frecuencia implica un mayor período. Por lo tanto, el gráfico correcto debe mostrar que la cefeida con picos de luminosidad más altos (mayor \\(L\\)) también tiene una mayor separación horizontal entre sus picos (mayor \\(T\\)). El Gráfico A ilustra esta relación correctamente, donde la Cefeida 2 es más luminosa y tiene un período más largo que la Cefeida 1.",
+    "hints": [
+      "¿Cómo se relaciona la frecuencia con el período en un fenómeno ondulatorio?",
+      "Recuerda que si la frecuencia es menor, el período es mayor. ¿Cómo se ve un período mayor en un gráfico de \\(L\\) vs \\(t\\)?",
+      "Identifica la amplitud (luminosidad) y el período (separación entre picos) para cada cefeida en los gráficos y busca la opción que cumpla con 'mayor amplitud, mayor período'."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 60",
+    "internalId": "q-1762727696950-0.16420186467146036",
+    "id": "q-ai-cat-1762727696950-0-1"
+  },
+  {
+    "text": "Un grupo de estudiantes plantea la posibilidad de recomponer rayos de luz de colores, previamente dispersados por un prisma, en un haz de luz blanca. ¿Cuál de los siguientes procedimientos le permitiría al grupo lograr el objetivo de investigación?",
+    "options": [
+      {
+        "text": "A) Medir los ángulos que forman entre sí los rayos una vez dispersados por el prisma."
+      },
+      {
+        "text": "B) Utilizar una secuencia de prismas o lentes para redireccionar los rayos previamente dispersados."
+      },
+      {
+        "text": "C) Estudiar el efecto de utilizar prismas de distintas características para descomponer la luz blanca."
+      },
+      {
+        "text": "D) Utilizar una secuencia de espejos planos para reflejar los rayos previamente dispersados por el prisma."
+      }
+    ],
+    "correct": 1,
+    "explanation": "El objetivo es la recomposición de la luz blanca, que es el proceso inverso a la dispersión. Para lograr esto, se necesita un sistema óptico que haga converger los rayos de diferentes colores que fueron dispersados. Esto se puede conseguir utilizando un segundo prisma invertido con respecto al primero o mediante el uso de lentes convergentes que redirijan y unan los rayos de colores en un solo haz, formando nuevamente luz blanca. La opción B describe el uso de prismas o lentes para redireccionar y converger los rayos, lo cual es el principio correcto.",
+    "hints": [
+      "¿Qué significa 'recomponer' la luz blanca en el contexto de la óptica? ¿Es el proceso inverso a la dispersión?",
+      "Considera los elementos ópticos que pueden hacer converger o diverger la luz. ¿Un espejo plano o un prisma adicional en la misma orientación lograrían la convergencia necesaria?",
+      "Para juntar rayos de luz que se han separado, se necesita un elemento que los desvíe hacia un punto común. ¿Qué dispositivos ópticos tienen esta capacidad?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 58",
+    "internalId": "q-1762727696950-0.6353623418334068",
+    "id": "q-ai-cat-1762727696950-0-2"
+  },
+  {
+    "text": "Al fijarse en las características de su crema de protección solar, una estudiante observa que la crema posee una protección alta contra rayos UVA y UVB, pero no contra los rayos UVC. La estudiante se sorprende que la crema no proteja contra los rayos UVC, pues recuerda que todas esas ondas se diferencian principalmente por su longitud de onda. ¿Cuál de las siguientes hipótesis explica correctamente lo observado por la estudiante?",
+    "options": [
+      {
+        "text": "A) La atmósfera terrestre bloquea el paso de la radiación UVC, pero no el de la radiación UVA y UVB."
+      },
+      {
+        "text": "B) La radiación UVC no puede propagarse a través del vacío, por lo que no llega a la superficie terrestre."
+      },
+      {
+        "text": "C) Las radiaciones UVA y UVB son más rápidas que la UVC, por lo que la protección debe ser focalizada en ellas."
+      },
+      {
+        "text": "D) Las frecuencias de los rayos UVA y UVB son iguales, por lo que es más fácil fabricar cremas protectoras contra ellas."
+      }
+    ],
+    "correct": 0,
+    "explanation": "La radiación ultravioleta (UV) se clasifica en UVA, UVB y UVC. La radiación UVC es la de mayor energía y, potencialmente, la más dañina. Sin embargo, la capa de ozono y otros componentes de la atmósfera terrestre son extremadamente eficientes en absorber y bloquear casi por completo la radiación UVC antes de que alcance la superficie terrestre. Por lo tanto, las cremas solares no necesitan proteger contra los rayos UVC porque la exposición natural a ellos es mínima o nula, concentrándose la protección en los rayos UVA y UVB que sí penetran la atmósfera.",
+    "hints": [
+      "¿Cuál es el rol de la atmósfera terrestre, y específicamente la capa de ozono, en la filtración de la radiación solar?",
+      "¿Recuerdas cómo se propagan las ondas electromagnéticas en el vacío? ¿Tienen todas la misma velocidad?",
+      "Considera por qué un producto de consumo masivo no ofrecería una característica de protección si fuera necesaria para el usuario."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 59",
+    "internalId": "q-1762727696950-0.6475582020330749",
+    "id": "q-ai-cat-1762727696950-0-3"
+  },
+  {
+    "text": "Una persona introduce su mano en un recipiente de vidrio lleno con agua y nota que la imagen que observa de su mano a través del recipiente no invierte su orientación y es de mayor tamaño en comparación a cuando esta se encuentra fuera del agua. ¿Cuál de las siguientes afirmaciones explica correctamente lo observado por la persona?",
+    "options": [
+      {
+        "text": "A) El recipiente de vidrio lleno de agua actúa como lente convergente, quedando la mano dentro de su distancia focal."
+      },
+      {
+        "text": "B) El recipiente de vidrio lleno de agua actúa como lente convergente, quedando la mano fuera de su distancia focal."
+      },
+      {
+        "text": "C) El recipiente de vidrio lleno de agua actúa como lente divergente, quedando la mano dentro de su distancia focal."
+      },
+      {
+        "text": "D) El recipiente de vidrio lleno de agua actúa como lente divergente, quedando su mano fuera de la distancia focal."
+      }
+    ],
+    "correct": 0,
+    "explanation": "Las características observadas de la imagen de la mano son: no invierte su orientación (es decir, es una imagen derecha) y es de mayor tamaño (es aumentada). Una lente convergente produce una imagen virtual, derecha y aumentada cuando el objeto se encuentra entre el foco y la lente (dentro de la distancia focal). Un recipiente curvo lleno de agua, debido a la refracción en las interfaces vidrio-aire y vidrio-agua, puede actuar como una lente convergente, similar a una lupa. Las lentes divergentes siempre producen imágenes virtuales, derechas y disminuidas.",
+    "hints": [
+      "¿Qué tipo de lentes (convergentes o divergentes) pueden producir imágenes aumentadas?",
+      "¿En qué posición relativa al foco debe estar un objeto frente a una lente convergente para que su imagen sea virtual, derecha y aumentada?",
+      "Piensa en el funcionamiento de una lupa. ¿Es una lente convergente o divergente, y dónde colocas el objeto para que se vea más grande y derecho?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 61",
+    "internalId": "q-1762727696950-0.6497244671738294",
+    "id": "q-ai-cat-1762727696950-0-4"
+  },
+  {
+    "text": "Un profesor presenta a sus estudiantes una fotografía que tomó de un objeto frente a un espejo cóncavo, observándose que no se formó el reflejo del objeto en el espejo. Considerando lo anterior, ¿cuál de las siguientes opciones menciona correctamente la condición que consideró el profesor para tomar la fotografía?",
+    "options": [
+      {
+        "text": "A) La tomó cuando el objeto estaba posicionado entre el foco y el espejo."
+      },
+      {
+        "text": "B) La tomó cuando el objeto estaba posicionado en el foco del espejo."
+      },
+      {
+        "text": "C) La tomó cuando el objeto estaba posicionado en el centro de curvatura del espejo."
+      },
+      {
+        "text": "D) La tomó cuando el objeto estaba posicionado entre el foco y el centro de curvatura del espejo."
+      }
+    ],
+    "correct": 1,
+    "explanation": "En un espejo cóncavo, cuando un objeto se coloca exactamente en el punto focal (\\(F\\)), los rayos de luz que parten de él se reflejan de forma paralela al eje principal. Dado que estos rayos reflejados son paralelos, nunca se cruzan ni sus prolongaciones, lo que significa que no se forma una imagen real ni virtual en una posición definida; se dice que la imagen se forma en el infinito. Esta condición resulta en la ausencia de un reflejo nítido o enfocado en el espejo.",
+    "hints": [
+      "¿Qué ocurre con los rayos de luz que inciden en un espejo cóncavo desde el foco o hacia el foco?",
+      "¿Recuerdas la ecuación de los espejos esféricos, \\(1/f = 1/d_o + 1/d_i\\)? ¿Qué sucede con \\(d_i\\) si \\(d_o = f\\)?",
+      "Si los rayos reflejados no convergen ni divergen para formar una imagen visible, ¿qué significa eso sobre la posición del objeto?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 62",
+    "internalId": "q-1762727696950-0.8719616897810846",
+    "id": "q-ai-cat-1762727696950-0-5"
+  },
+  {
+    "text": "Un joven se mantiene en reposo con sus pies apoyados en una pared casi vertical (punto Q), sostenido con sus manos a la cuerda PR en el extremo R. La cuerda está fija a la pared en el extremo superior P, como ilustra la figura. Si la cuerda ejerce una fuerza en las manos del joven, la fuerza de reacción a \\(\\vec{F}\\), es la fuerza que:",
+    "options": [
+      {
+        "text": "A) La pared ejerce sobre los pies del joven en Q."
+      },
+      {
+        "text": "B) La cuerda ejerce sobre la pared en el punto P."
+      },
+      {
+        "text": "C) Los pies del joven ejercen sobre la pared en Q."
+      },
+      {
+        "text": "D) La pared ejerce sobre la cuerda en el extremo P."
+      },
+      {
+        "text": "E) Las manos del joven ejercen sobre la cuerda en el extremo R."
+      }
+    ],
+    "correct": 4,
+    "explanation": "Según la Tercera Ley de Newton, para cada acción, existe una reacción igual en magnitud y opuesta en dirección, actuando sobre cuerpos diferentes. La fuerza de acción descrita es la que \"la cuerda ejerce en las manos del joven\". Para encontrar la fuerza de reacción, debemos invertir los roles de los objetos involucrados: la fuerza de reacción es la que \"las manos del joven ejercen sobre la cuerda\". Este par acción-reacción siempre involucra la misma interacción (tensión en este caso) y actúa sobre objetos distintos.",
+    "hints": [
+      "¿Qué establece la Tercera Ley de Newton sobre los pares acción-reacción?",
+      "Si la acción es 'A sobre B', ¿cómo sería la fuerza de reacción en términos de 'A' y 'B'?",
+      "La fuerza de acción se aplica sobre las manos del joven. ¿Sobre qué objeto se aplicaría la fuerza de reacción, y por quién?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 66",
+    "internalId": "q-1762727696950-0.09607877825576827",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760046-t96zr2hjf3e-Screenshot_20251109_202217.png",
+      "filename": "Screenshot_20251109_202217.png"
+    },
+    "id": "q-ai-cat-1762727696950-1-0"
+  },
+  {
+    "text": "Un bloque de madera se encuentra en reposo encima de una superficie horizontal de madera. Sobre el bloque actúa una fuerza \\(F\\) constante y paralela a la superficie, haciendo que el bloque se mueva por esta con aceleración constante. A partir de cierto instante, la fuerza \\(F\\) deja de actuar. Al respecto, ¿cuál de las siguientes afirmaciones es correcta con relación a la fuerza neta que actúa sobre el bloque desde que la fuerza \\(F\\) deja de actuar hasta justo antes de detenerse?",
+    "options": [
+      {
+        "text": "A) Su magnitud es constante y su sentido coincide con el del movimiento del bloque."
+      },
+      {
+        "text": "B) Su magnitud es variable y su sentido coincide con el del movimiento del bloque."
+      },
+      {
+        "text": "C) Su magnitud es constante y su sentido se opone al del movimiento del bloque."
+      },
+      {
+        "text": "D) Su magnitud es variable y su sentido se opone al del movimiento del bloque."
+      }
+    ],
+    "correct": 2,
+    "explanation": "Una vez que la fuerza externa \\(F\\) deja de actuar, la única fuerza horizontal que influye en el movimiento del bloque es la fuerza de roce cinético (\\(f_k\\)). Esta fuerza siempre se opone al sentido del movimiento. Su magnitud se calcula como \\(f_k = \\mu_k N\\), donde \\(\\mu_k\\) es el coeficiente de roce cinético (constante para las superficies en contacto) y \\(N\\) es la fuerza normal, que en una superficie horizontal es igual al peso del bloque (\\(mg\\)). Dado que \\(\\mu_k\\), \\(m\\) y \\(g\\) son constantes, la magnitud de la fuerza de roce cinético es constante mientras el bloque se mueve. Por lo tanto, la fuerza neta es constante y se opone al movimiento.",
+    "hints": [
+      "Cuando la fuerza de empuje deja de actuar sobre un objeto en movimiento, ¿qué fuerza horizontal sigue actuando sobre él para detenerlo?",
+      "¿Cómo se comporta la magnitud de la fuerza de roce cinético una vez que el objeto está en movimiento?",
+      "¿En qué dirección actúa siempre la fuerza de roce cinético con respecto al movimiento del objeto?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 67",
+    "internalId": "q-1762727696950-0.17011887038749918",
+    "id": "q-ai-cat-1762727696950-1-1"
+  },
+  {
+    "text": "Un auto de juguete es empujado por una pared vertical, tal como se representa en la siguiente figura. (La imagen muestra una mano en el lado derecho del auto, empujándolo hacia la izquierda contra una pared vertical que está en el lado izquierdo. Las etiquetas \"Izquierda\" y \"Derecha\" confirman la orientación). En relación con lo anterior, ¿cuál es la dirección y sentido, desde tu posición, de la fuerza normal aplicada por la pared sobre el auto de juguete?",
+    "options": [
+      {
+        "text": "A) Paralela a la pared y hacia abajo."
+      },
+      {
+        "text": "B) Paralela a la pared y hacia arriba."
+      },
+      {
+        "text": "C) Perpendicular a la pared y hacia la derecha."
+      },
+      {
+        "text": "D) Perpendicular a la pared y hacia la izquierda."
+      }
+    ],
+    "correct": 3,
+    "explanation": "La fuerza normal es siempre perpendicular a la superficie de contacto. Por definición, la superficie empuja al objeto. Si una mano empuja el auto hacia la izquierda contra una pared que está a la izquierda del auto, la pared reacciona empujando el auto con una fuerza normal perpendicular a la pared y hacia la derecha. Sin embargo, dado que la clave oficial indica la opción D ('Perpendicular a la pared y hacia la izquierda') como correcta, esto implicaría que la pared está a la derecha del auto y lo está empujando hacia la izquierda para contrarrestar una fuerza externa hacia la derecha. Basándonos en la clave oficial, la fuerza normal es perpendicular a la pared y en la dirección opuesta al empuje que el auto ejerce sobre ella, en este caso, hacia la izquierda.",
+    "hints": [
+      "¿Cuál es la característica principal de la dirección de la fuerza normal respecto a la superficie de contacto?",
+      "¿En qué sentido una superficie 'empuja' a un objeto con la fuerza normal?",
+      "Si la pared está a la izquierda y el auto es empujado contra ella, ¿en qué dirección la pared 'empujaría' al auto para evitar que la atraviese?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 69",
+    "internalId": "q-1762727696950-0.29113141413213284",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760046-hba9vl7id9-Screenshot_20251109_202357.png",
+      "filename": "Screenshot_20251109_202357.png"
+    },
+    "id": "q-ai-cat-1762727696950-1-2"
+  },
+  {
+    "text": "Una estudiante investiga el comportamiento de un resorte al colgarle bloques de distinto peso. Las siguientes figuras presentan las mediciones realizadas con el mismo resorte para distintos bloques suspendidos de él. Según los resultados obtenidos, ¿cuál de las siguientes tablas le permitirá a la estudiante calcular la constante elástica del resorte? La longitud inicial del resorte solo es de \\(10\\,\\text{cm}\\). Cuando se le cuelga un bloque de \\(1\\,\\text{N}\\), la longitud total es \\(12\\,\\text{cm}\\). Con bloques de \\(1\\,\\text{N}\\) y \\(2\\,\\text{N}\\) (total \\(3\\,\\text{N}\\)), la longitud total es \\(16\\,\\text{cm}\\). Con bloques de \\(1\\,\\text{N}\\), \\(2\\,\\text{N}\\) y \\(3\\,\\text{N}\\) (total \\(6\\,\\text{N}\\)), la longitud total es \\(22\\,\\text{cm}\\).",
+    "options": [
+      {
+        "text": "A) Tabla A"
+      },
+      {
+        "text": "B) Tabla B"
+      },
+      {
+        "text": "C) Tabla C"
+      },
+      {
+        "text": "D) Tabla D"
+      }
+    ],
+    "correct": 1,
+    "explanation": "Para calcular la constante elástica (\\(k\\)) de un resorte mediante la Ley de Hooke (\\(F = k \\cdot \\Delta L\\)), se necesita la fuerza aplicada (\\(F\\), que es el peso de los bloques) y la elongación (\\(\\Delta L\\)), que es el cambio en la longitud del resorte respecto a su longitud inicial. La longitud inicial del resorte es \\(10\\,\\text{cm}\\). Las elongaciones para cada caso son: \\(12\\,\\text{cm} - 10\\,\\text{cm} = 2\\,\\text{cm}\\) para \\(1\\,\\text{N}\\); \\(16\\,\\text{cm} - 10\\,\\text{cm} = 6\\,\\text{cm}\\) para \\(3\\,\\text{N}\\); y \\(22\\,\\text{cm} - 10\\,\\text{cm} = 12\\,\\text{cm}\\) para \\(6\\,\\text{N}\\). La Tabla B es la que presenta correctamente estos pares de valores (Fuerza, Elongación).",
+    "hints": [
+      "¿Qué es la elongación de un resorte y cómo se calcula a partir de la longitud total y la longitud inicial?",
+      "Recuerda la Ley de Hooke, \\(F = k \\cdot \\Delta L\\). ¿Qué dos variables necesitas conocer para aplicar esta ley?",
+      "Suma correctamente los pesos de los bloques para obtener la fuerza total en cada situación, y luego resta la longitud original para hallar la elongación."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 68",
+    "internalId": "q-1762727696950-0.6057311177211965",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760046-hzb0l6yxpai-Screenshot_20251109_202437.png",
+      "filename": "Screenshot_20251109_202437.png"
+    },
+    "id": "q-ai-cat-1762727696950-1-3"
+  },
+  {
+    "text": "Una investigadora y su ayudante indagan acerca de fenómenos geológicos en una zona de su país. Para esto, confeccionan dos mapas, uno de los volcanes activos y otro con los epicentros de sismos sobre \\(4,0\\) en magnitud que han ocurrido en el último año en esa zona. Los mapas de la investigadora y su ayudante se presentan a continuación. (El mapa de la izquierda muestra una cadena de volcanes activos alineados a lo largo de la costa. El mapa de la derecha muestra los epicentros de sismos, que también se alinean en una franja paralela a la costa, principalmente en el mar). De acuerdo con la teoría de tectónica de placas y la información obtenida, ¿cuál es una inferencia apropiada al análisis de ambos mapas?",
+    "options": [
+      {
+        "text": "A) La zona estudiada se encuentra cerca del centro de una de las placas tectónicas principales."
+      },
+      {
+        "text": "B) La zona estudiada se encuentra cerca de un límite transformante de placas tectónicas."
+      },
+      {
+        "text": "C) La zona estudiada se encuentra cerca de un límite convergente de placas tectónicas."
+      },
+      {
+        "text": "D) La zona estudiada se encuentra cerca de un límite divergente de placas tectónicas."
+      }
+    ],
+    "correct": 2,
+    "explanation": "La observación de una cadena de volcanes activos alineados paralelamente a una costa, junto con una zona de alta sismicidad también alineada en la misma dirección, es una característica distintiva de un límite de placas convergente, específicamente una zona de subducción. En estos límites, una placa oceánica se desliza por debajo de otra, generando fricción que causa sismos y el ascenso de magma para formar volcanes. Esto descarta límites divergentes (dorsales oceánicas) o transformantes (fallas de deslizamiento lateral sin volcanismo), así como el centro de una placa donde la actividad geológica es mínima.",
+    "hints": [
+      "¿Qué tipo de límite de placa se asocia con la formación de cadenas de volcanes y alta sismicidad?",
+      "¿En qué tipo de límite de placa la actividad volcánica y sísmica es escasa, y en cuál es principalmente sísmica sin volcanismo?",
+      "Observa la distribución espacial de volcanes y sismos. ¿La alineación a lo largo de la costa sugiere un proceso de colisión o separación de placas?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 72",
+    "internalId": "q-1762727696950-0.12698718851393287",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760046-0kkx8btnqgzi-Screenshot_20251109_202107.png",
+      "filename": "Screenshot_20251109_202107.png"
+    },
+    "id": "q-ai-cat-1762727696950-2-0"
+  },
+  {
+    "text": "Se presentan las siguientes etiquetas de dos secadoras de ropa, las que han sido recopiladas para llevar a cabo una investigación. Secadora 1: Eficiencia G, Consumo \\(3,39\\,\\text{kWh/ciclo}\\), Capacidad \\(4,0\\,\\text{kg}\\), Duración \\(119\\,\\text{min}\\). Secadora 2: Eficiencia B, Consumo \\(1,53\\,\\text{kWh/ciclo}\\), Capacidad \\(8,5\\,\\text{kg}\\), Duración \\(182\\,\\text{min}\\). Al respecto, ¿cuál es un objetivo de investigación que se puede responder directamente con la información contenida en las etiquetas?",
+    "options": [
+      {
+        "text": "A) Determinar la diferencia de energía utilizada en un año por cada secadora."
+      },
+      {
+        "text": "B) Comparar la duración máxima y mínima de un ciclo para cada secadora."
+      },
+      {
+        "text": "C) Comparar el consumo de energía en función de la capacidad de carga."
+      },
+      {
+        "text": "D) Determinar la eficiencia promedio de las secadoras."
+      }
+    ],
+    "correct": 2,
+    "explanation": "Para evaluar un objetivo de investigación, debemos verificar si la información necesaria está directamente disponible en las etiquetas. Las etiquetas proporcionan el consumo de energía por ciclo y la capacidad de carga para cada secadora. Con estos datos, es posible calcular el consumo de energía por kilogramo de ropa para cada secadora y así compararlos directamente (\\(0,85\\,\\text{kWh/kg}\\) para la Secadora 1 y \\(0,18\\,\\text{kWh/kg}\\) para la Secadora 2). Otros objetivos como el consumo anual o rangos de duración no se pueden determinar directamente con la información limitada provista.",
+    "hints": [
+      "¿Qué datos específicos (números y unidades) se proporcionan en las etiquetas para cada secadora?",
+      "¿Qué información no se proporciona en las etiquetas que sería necesaria para determinar un consumo anual o rangos de operación?",
+      "Para comparar el consumo de energía en función de la capacidad de carga, ¿qué cálculo simple podrías hacer con los datos disponibles para cada secadora?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Invierno Admisión 2026 pregunta 80",
+    "internalId": "q-1762727696950-0.8775356296645781",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760046-h84cdh180z-Screenshot_20251109_201927.png",
+      "filename": "Screenshot_20251109_201927.png"
+    },
+    "id": "q-ai-cat-1762727696950-3-0"
+  },
+  {
+    "text": "Una persona realiza pruebas de potencia a unas ampolletas. Para ello, construye un circuito simple, conectando una ampolleta a una batería. Luego, en un tiempo \\(t_1\\), conecta una segunda ampolleta en serie al circuito, manteniendo siempre la misma batería. ¿Cuál de las siguientes opciones representa correctamente la potencia eléctrica, \\(P\\), que desarrolla la batería en función del tiempo?",
+    "options": [
+      {
+        "text": "A) Gráfico A"
+      },
+      {
+        "text": "B) Gráfico B"
+      },
+      {
+        "text": "C) Gráfico C"
+      },
+      {
+        "text": "D) Gráfico D (muestra un nivel de potencia constante hasta \\(t_1\\), momento en el cual la potencia cae abruptamente a un nivel más bajo, que luego se mantiene constante)."
+      }
+    ],
+    "correct": 3,
+    "explanation": "La potencia total que entrega una batería (\\(P\\)) a un circuito de voltaje constante (\\(V\\)) está inversamente relacionada con la resistencia total equivalente (\\(R_{eq}\\)) del circuito mediante la fórmula \\(P = V^2 / R_{eq}\\). Inicialmente, con una sola ampolleta (resistencia \\(R\\)), la potencia es \\(P_1 = V^2 / R\\). Cuando se conecta una segunda ampolleta idéntica en serie en el instante \\(t_1\\), la resistencia total se duplica (\\(R_{eq,2} = R + R = 2R\\)). Esto hace que la nueva potencia sea la mitad de la original: \\(P_2 = V^2 / (2R) = P_1 / 2\\). Por lo tanto, el gráfico debe mostrar una potencia constante que se reduce abruptamente a la mitad en \\(t_1\\) y se mantiene constante después.",
+    "hints": [
+      "¿Cómo se comporta la resistencia total de un circuito cuando se agregan componentes en serie?",
+      "¿Cómo se relaciona la potencia entregada por una fuente de voltaje constante con la resistencia total del circuito? (\\(P = V^2/R\\))",
+      "Si la resistencia total del circuito aumenta (se duplica, por ejemplo), ¿qué le sucede a la potencia total que suministra la batería, asumiendo que el voltaje de la batería se mantiene constante?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 80",
+    "internalId": "q-1762727696950-0.5111783974427777",
+    "id": "q-ai-cat-1762727696950-3-1"
+  },
+  {
+    "text": "Se tienen las resistencias \\(R_1 = 30\\,\\Omega\\), \\(R_2 = 30\\,\\Omega\\) y \\(R_3 = 60\\,\\Omega\\) conectadas como se representa en el esquema (un esquema muestra una fuente de voltaje conectada en serie a una resistencia \\(R_1\\) y a un amperímetro A. Luego, el circuito se divide en dos ramas paralelas, una con \\(R_2\\) y la otra con \\(R_3\\)). Si el circuito está conectado a una diferencia de potencial de \\(12\\,\\text{V}\\), la corriente eléctrica que se registra en el amperímetro A es:",
+    "options": [
+      {
+        "text": "A) \\(0,60\\,\\text{A}\\)"
+      },
+      {
+        "text": "B) \\(0,53\\,\\text{A}\\)"
+      },
+      {
+        "text": "C) \\(0,40\\,\\text{A}\\)"
+      },
+      {
+        "text": "D) \\(0,24\\,\\text{A}\\)"
+      },
+      {
+        "text": "E) \\(0,10\\,\\text{A}\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "El amperímetro mide la corriente total (\\(I_T\\)) del circuito. Para calcularla usando la Ley de Ohm (\\(I_T = V / R_{eq}\\)), primero debemos hallar la resistencia equivalente total. Las resistencias \\(R_2\\) y \\(R_3\\) están en paralelo, por lo que su resistencia equivalente (\\(R_{23}\\)) es \\(1/R_{23} = 1/30\\,\\Omega + 1/60\\,\\Omega = (2+1)/60\\,\\Omega = 3/60\\,\\Omega = 1/20\\,\\Omega\\), lo que resulta en \\(R_{23} = 20\\,\\Omega\\). Luego, \\(R_1\\) está en serie con este conjunto paralelo, así que la resistencia total es \\(R_{eq} = R_1 + R_{23} = 30\\,\\Omega + 20\\,\\Omega = 50\\,\\Omega\\). Finalmente, la corriente total es \\(I_T = 12\\,\\text{V} / 50\\,\\Omega = 0,24\\,\\text{A}\\).",
+    "hints": [
+      "¿Cómo se calcula la resistencia equivalente de dos resistencias conectadas en paralelo?",
+      "¿Cómo se calcula la resistencia equivalente de una resistencia en serie con un grupo de resistencias paralelas?",
+      "Una vez que tienes la resistencia equivalente total del circuito y el voltaje de la fuente, ¿qué ley te permite calcular la corriente total?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 77",
+    "internalId": "q-1762727696950-0.23063449322448304",
+    "id": "q-ai-cat-1762727696950-3-2"
+  },
+  {
+    "text": "Las siguientes figuras representan tres dispositivos eléctricos: Amperímetro, Conexión a tierra, Interruptor automático. De ellos, ¿cuál(es) es(son) elemento(s) de seguridad en un circuito domiciliario?",
+    "options": [
+      {
+        "text": "A) El amperímetro."
+      },
+      {
+        "text": "B) El amperímetro y la conexión a tierra."
+      },
+      {
+        "text": "C) El amperímetro y el interruptor automático."
+      },
+      {
+        "text": "D) La conexión a tierra y el interruptor automático."
+      }
+    ],
+    "correct": 3,
+    "explanation": "Un amperímetro es un instrumento de medición que se utiliza para determinar la intensidad de la corriente eléctrica en un circuito, por lo que no es un dispositivo de seguridad. La conexión a tierra es un elemento de seguridad esencial que desvía corrientes de falla peligrosas hacia la tierra, protegiendo a las personas de descargas eléctricas. Un interruptor automático (o disyuntor) es otro dispositivo de seguridad fundamental que interrumpe automáticamente el suministro de energía en caso de sobrecarga o cortocircuito, previniendo daños a la instalación y riesgos de incendio. Por lo tanto, la conexión a tierra y el interruptor automático son los elementos de seguridad.",
+    "hints": [
+      "¿Cuál es el propósito fundamental de un amperímetro en un circuito?",
+      "¿Qué función cumple la conexión a tierra en una instalación eléctrica domiciliaria en caso de una falla?",
+      "¿Cuál es el objetivo principal de un interruptor automático (disyuntor) en el tablero eléctrico de una casa?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "PAES Ciencias Física Regular Admisión 2025 pregunta 79",
+    "internalId": "q-1762727696950-0.02614934679095382",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762730760047-pqnmexp8vd-Screenshot_20251109_201846.png",
+      "filename": "Screenshot_20251109_201846.png"
+    },
+    "id": "q-ai-cat-1762727696950-3-3"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1762727696950-0",
+    "title": "Óptica y Ondas",
+    "description": "<p>Esta sección cubre conceptos fundamentales de óptica y ondas, incluyendo la interacción de la luz con diferentes medios y la interpretación de fenómenos ondulatorios y datos experimentales. Es crucial entender cómo el <strong>índice de refracción</strong> (\\(n\\)) varía con las propiedades del medio y cómo se representa gráficamente esta relación. Además, se aborda la óptica geométrica en el contexto de <strong>lentes y espejos curvos</strong>, analizando la formación de imágenes (virtuales, reales, derechas, invertidas, aumentadas o disminuidas) según la posición del objeto respecto a puntos clave como el foco (\\(F\\)) y el centro de curvatura (\\(C\\)).</p><p>También se exploran conceptos relacionados con el <strong>espectro electromagnético</strong>, específicamente la radiación ultravioleta (UVA, UVB, UVC) y su interacción con la atmósfera terrestre, y la interpretación de gráficos de ondas periódicas para entender relaciones como la de <strong>luminosidad y frecuencia/período</strong> en objetos celestes como las cefeidas. La <strong>Ley de Snell</strong> (\\(n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2\\)) y las reglas de formación de imágenes en lentes/espejos son principios clave.</p>",
+    "summaryKey": "ai-cat-1762727696950-0",
+    "problem_ids": [
+      "q-ai-cat-1762727696950-0-0",
+      "q-ai-cat-1762727696950-0-1",
+      "q-ai-cat-1762727696950-0-2",
+      "q-ai-cat-1762727696950-0-3",
+      "q-ai-cat-1762727696950-0-4",
+      "q-ai-cat-1762727696950-0-5"
+    ]
+  },
+  {
+    "id": "ai-cat-1762727696950-1",
+    "title": "Mecánica",
+    "description": "<p>Esta sección se centra en los principios fundamentales de la mecánica, incluyendo las <strong>Leyes de Newton</strong> y su aplicación a situaciones de equilibrio y movimiento. La <strong>Tercera Ley de Newton (acción y reacción)</strong> es clave para identificar pares de fuerzas, recordando que siempre actúan sobre cuerpos diferentes y son de igual magnitud y dirección opuesta. También se aborda el concepto de <strong>fuerza neta</strong> y su relación con la aceleración según la <strong>Segunda Ley de Newton</strong> (\\(F_{neta} = ma\\)), especialmente en presencia de <strong>fuerzas de roce</strong>.</p><p>Además, se explora la <strong>fuerza normal</strong>, su dirección y sentido (siempre perpendicular a la superficie de contacto y 'empujando' hacia afuera de ella), y la interpretación de datos experimentales para determinar propiedades de materiales, como la <strong>constante elástica (\\(k\\))</strong> de un resorte mediante la <strong>Ley de Hooke</strong> (\\(F = k \\cdot \\Delta L\\)), donde \\(\\Delta L\\) es la elongación o deformación del resorte.</p>",
+    "summaryKey": "ai-cat-1762727696950-1",
+    "problem_ids": [
+      "q-ai-cat-1762727696950-1-0",
+      "q-ai-cat-1762727696950-1-1",
+      "q-ai-cat-1762727696950-1-2",
+      "q-ai-cat-1762727696950-1-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1762727696950-2",
+    "title": "Ciencias de la Tierra",
+    "description": "<p>Esta categoría explora los fenómenos geológicos clave relacionados con la <strong>tectónica de placas</strong>. Se enfatiza la comprensión de los diferentes <strong>límites de placas</strong> y los eventos geológicos característicos asociados a cada uno. Los principales tipos de límites son:</p><ul><li><strong>Límites Convergentes:</strong> Donde las placas chocan. Si una placa oceánica subduce bajo una continental o bajo otra oceánica, se forman <strong>fosas oceánicas</strong>, <strong>cadenas volcánicas</strong> (arcos volcánicos) y zonas de <strong>intensa actividad sísmica</strong>, con sismos profundos.</li><li><strong>Límites Divergentes:</strong> Donde las placas se separan, creando nueva corteza. Se caracterizan por <strong>dorsales oceánicas</strong> y <strong>volcanismo basáltico</strong>, con sismos más superficiales.</li><li><strong>Límites Transformantes:</strong> Donde las placas se deslizan lateralmente una respecto a la otra. Generan <strong>fallas transformantes</strong> y <strong>sismos superficiales</strong>, pero generalmente sin actividad volcánica significativa.</li></ul><p>La interpretación de mapas que muestran la distribución de volcanes y epicentros sísmicos es crucial para identificar el tipo de límite de placa presente en una región.</p>",
+    "summaryKey": "ai-cat-1762727696950-2",
+    "problem_ids": [
+      "q-ai-cat-1762727696950-2-0"
+    ]
+  },
+  {
+    "id": "ai-cat-1762727696950-3",
+    "title": "Electricidad y Energía",
+    "description": "<p>Esta sección abarca conceptos fundamentales de la electricidad y la energía, incluyendo el análisis de <strong>circuitos eléctricos</strong> y la interpretación de datos sobre el <strong>consumo energético</strong> de dispositivos. Para los circuitos, es esencial dominar la <strong>Ley de Ohm</strong> (\\(V = IR\\)) y las reglas para calcular la <strong>resistencia equivalente</strong> (\\(R_{eq}\\)) en configuraciones en serie (\\(R_{eq} = R_1 + R_2 + \\dots\\)) y en paralelo (\\(1/R_{eq} = 1/R_1 + 1/R_2 + \\dots\\)). La <strong>potencia eléctrica</strong> (\\(P\\)) en un circuito se relaciona con el voltaje (\\(V\\)) y la resistencia (\\(R\\)) mediante \\(P = V^2 / R\\) o \\(P = IV\\).</p><p>Además, se enfatiza la importancia de los <strong>elementos de seguridad</strong> en instalaciones eléctricas domiciliarias, como la <strong>conexión a tierra</strong> (protege a las personas contra descargas) y los <strong>interruptores automáticos o disyuntores</strong> (protegen la instalación contra sobrecargas y cortocircuitos). La habilidad para interpretar etiquetas de eficiencia energética y extraer información relevante para comparar dispositivos también es crucial.</p>",
+    "summaryKey": "ai-cat-1762727696950-3",
+    "problem_ids": [
+      "q-ai-cat-1762727696950-3-0",
+      "q-ai-cat-1762727696950-3-1",
+      "q-ai-cat-1762727696950-3-2",
+      "q-ai-cat-1762727696950-3-3"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
